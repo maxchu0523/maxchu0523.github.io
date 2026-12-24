@@ -3,13 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <script>
-      // Apply the saved (or system) theme before first paint to avoid a flash.
+      // Apply the saved theme before first paint to avoid a flash. With nothing
+      // saved the default is dark; keep this in sync with src/hooks/useTheme.ts.
       (function () {
         try {
           var c = localStorage.getItem('theme');
           var t = c;
-          if (t !== 'light' && t !== 'dark') {
+          if (c === 'system') {
             t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          } else if (c !== 'light') {
+            t = 'dark';
           }
           document.documentElement.dataset.theme = t;
         } catch {
