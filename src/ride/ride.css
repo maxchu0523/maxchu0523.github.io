@@ -1,0 +1,442 @@
+/* Styles for the motorcycle game (index.html). The portfolio's own styles live in src/index.css. */
+:root {
+  color-scheme: dark;
+  --pink: #ff3d8b;
+  --cyan: #3fe9ff;
+  --or: #ff6a1f;
+  --ink: #fff;
+  --bg: #0c0714;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    17px/1.5 Archivo,
+    system-ui,
+    sans-serif;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+}
+canvas#c {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+[hidden] {
+  display: none !important;
+}
+button,
+.btn {
+  font:
+    600 17px Archivo,
+    system-ui,
+    sans-serif;
+  color: inherit;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  background: rgba(12, 7, 20, 0.6);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+button:hover,
+.btn:hover {
+  border-color: #fff;
+  background: rgba(40, 20, 60, 0.8);
+}
+:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+.go {
+  background: var(--or);
+  border-color: var(--or);
+  color: #160600;
+}
+.go:hover {
+  background: #ff8a4a;
+  border-color: #ff8a4a;
+}
+h1,
+h2 {
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin: 0;
+}
+#title {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 18px;
+  padding: clamp(20px, 5vw, 64px);
+  background: linear-gradient(to top, rgba(12, 7, 20, 0.88), rgba(12, 7, 20, 0) 62%);
+  pointer-events: none;
+}
+#title > * {
+  pointer-events: auto;
+}
+#title h1 {
+  font-size: clamp(68px, 11.5vw, 150px);
+  color: #fff;
+  text-shadow:
+    0 0 6px var(--or),
+    0 0 26px var(--or),
+    0 0 70px rgba(255, 90, 20, 0.7);
+}
+#title p {
+  margin: 0;
+  max-width: 34em;
+  font-size: clamp(17px, 2vw, 21px);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+#keys {
+  font-size: 15px;
+  color: #dcd2ea;
+}
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  text-shadow: 0 1px 6px #000;
+}
+#top {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+#score {
+  font:
+    italic 800 34px/1 Archivo,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#combo {
+  font-weight: 600;
+  color: var(--cyan);
+  min-height: 24px;
+}
+#map {
+  flex: 1;
+  max-width: 420px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.3);
+  margin-top: 16px;
+  position: relative;
+}
+#map i {
+  position: absolute;
+  top: -5px;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border: 2px solid #fff;
+  background: var(--bg);
+  border-radius: 50%;
+}
+#map i.on {
+  background: var(--or);
+  border-color: var(--or);
+}
+#map b {
+  position: absolute;
+  top: -9px;
+  width: 6px;
+  height: 22px;
+  margin-left: -3px;
+  background: var(--cyan);
+}
+#top .row {
+  pointer-events: auto;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+#top button {
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 15px;
+}
+#speed {
+  position: absolute;
+  right: 24px;
+  bottom: 20px;
+  text-align: right;
+  font:
+    italic 800 clamp(56px, 9vw, 104px)/0.85 Archivo,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#speed small {
+  font:
+    600 16px Archivo,
+    sans-serif;
+  display: block;
+  margin-top: 8px;
+}
+#boost {
+  width: 180px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.22);
+  margin: 10px 0 0 auto;
+}
+#boost i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--or);
+}
+#pop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 13%;
+  text-align: center;
+  font:
+    italic 800 clamp(24px, 3.2vw, 38px)/1.1 Archivo,
+    sans-serif;
+  opacity: 0;
+}
+#pop.a {
+  animation: pop 0.95s ease-out;
+}
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  15% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+}
+#card {
+  color: inherit;
+  text-decoration: none;
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  width: min(350px, calc(100vw - 40px));
+  background: rgba(12, 7, 20, 0.9);
+  border: 2px solid var(--k, #fff);
+  box-shadow: 0 0 22px -4px var(--k, #fff);
+  padding: 0;
+  display: block;
+  text-align: left;
+  font-weight: 400;
+  transform: translateX(-120%);
+  visibility: hidden;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1),
+    visibility 0.35s;
+}
+#card.a {
+  transform: none;
+  visibility: visible;
+}
+#card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/8;
+  object-fit: cover;
+  object-position: top;
+}
+#card div {
+  padding: 12px 16px 14px;
+}
+#card h2 {
+  font-size: 28px;
+  color: #fff;
+}
+#card p {
+  margin: 6px 0 4px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+#card span {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--cyan);
+}
+dialog {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: rgba(12, 7, 20, 0.9);
+  color: #fff;
+  overflow-y: auto;
+  -webkit-user-select: text;
+  user-select: text;
+}
+dialog::backdrop {
+  background: none;
+}
+.in {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 52px) clamp(16px, 4vw, 40px);
+  display: grid;
+  gap: 28px;
+}
+.in > header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+.in h2 {
+  font-size: clamp(38px, 6vw, 68px);
+}
+#stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 44px;
+  margin: 0;
+}
+#stats div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+#stats dt {
+  font-size: 15px;
+  color: #dcd2ea;
+}
+#stats dd {
+  margin: 0;
+  font:
+    italic 800 42px/1.05 Archivo,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#say h2 {
+  font-size: 36px;
+  margin-bottom: 14px;
+}
+#say a {
+  color: #fff;
+}
+#touch {
+  position: fixed;
+  inset: auto 0 0 0;
+  height: 46%;
+  display: none;
+  touch-action: none;
+}
+#touch button {
+  position: absolute;
+  bottom: 26px;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  padding: 0;
+  font-size: 15px;
+  touch-action: none;
+}
+body.tch.ride #touch {
+  display: block;
+}
+body.tch #speed {
+  right: 16px;
+  bottom: 210px;
+  font-size: 52px;
+}
+body.tch #boost {
+  width: 110px;
+}
+body.tch #card {
+  bottom: auto;
+  top: 84px;
+  left: 16px;
+  width: min(250px, 64vw);
+}
+body.tch #card img {
+  aspect-ratio: 16/6;
+}
+#load {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: var(--bg);
+  font:
+    italic 800 38px Archivo,
+    sans-serif;
+  transition: opacity 0.6s;
+}
+#load p {
+  font:
+    400 17px/1.5 Archivo,
+    sans-serif;
+  max-width: 32em;
+  padding: 0 20px;
+}
+@media (max-width: 760px) {
+  #map {
+    position: absolute;
+    top: 58px;
+    left: 0;
+    right: 0;
+    max-width: none;
+    margin: 0 8px;
+  }
+  #top {
+    left: 16px;
+    right: 16px;
+  }
+  #score {
+    font-size: 28px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #card {
+    transition: none;
+  }
+  #load {
+    transition: none;
+  }
+  #pop.a {
+    animation: none;
+    opacity: 1;
+  }
+}

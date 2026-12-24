@@ -5,10 +5,16 @@ Personal portfolio site for Max Chu. Complete rebuild (v2).
 ## Stack
 
 - **[Vite](https://vitejs.dev/)** + **[React 19](https://react.dev/)** + **TypeScript**
+- **[three.js](https://threejs.org/)** — the motorcycle game on the opening page (`src/ride/`)
 - **Plain CSS** — a global stylesheet (`src/index.css`) for tokens/resets and CSS Modules per component. No CSS framework.
 - **ESLint 9** (flat config) + **Prettier**
 - **Husky** + **lint-staged** — auto-lint & format staged files on commit
 - **GitHub Actions** — builds and deploys to GitHub Pages on push to `main`
+
+## Pages
+
+- `/` — a motorcycle game through neon Hong Kong; each project is a sign over the road
+- `/work/` — the portfolio, without the game
 
 ## Development
 

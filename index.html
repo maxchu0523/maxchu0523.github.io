@@ -2,37 +2,94 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <script>
-      // Apply the saved (or system) theme before first paint to avoid a flash.
-      (function () {
-        try {
-          var c = localStorage.getItem('theme');
-          var t = c;
-          if (t !== 'light' && t !== 'dark') {
-            t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-          }
-          document.documentElement.dataset.theme = t;
-        } catch {
-          document.documentElement.dataset.theme = 'dark';
-        }
-      })();
-    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Max Chu — full-stack developer in Toronto. Selected work and projects."
+      content="Max Chu — full-stack developer in Toronto. Ride a motorcycle through neon Hong Kong and pass under six signs, one for each project."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;1,700;1,800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;1,800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@900&text=%E4%BF%A1%E5%81%B5%E5%86%B0%E5%8C%85%E5%90%9E%E5%91%B3%E5%94%B1%E5%99%A8%E5%A3%AB%E5%A4%9C%E5%A4%A7%E5%A5%B6%E5%AE%A3%E5%AE%A4%E5%AE%B6%E5%AF%9F%E5%B0%8F%E5%B7%B4%E5%BA%97%E5%BB%B3%E5%BC%8F%E5%BD%B1%E6%85%A2%E6%88%BF%E6%89%93%E6%8A%BC%E6%95%99%E6%97%85%E6%9B%B8%E6%A8%93%E6%B0%B4%E6%B5%B7%E6%B6%BC%E6%B8%AF%E7%81%AB%E7%87%92%E7%89%87%E7%90%86%E7%94%A8%E7%9A%84%E7%9C%BC%E7%AB%99%E7%B2%A5%E7%B3%96%E8%8C%B6%E8%8F%A0%E8%97%A5%E8%98%BF%E8%9B%8B%E8%A1%8C%E8%B2%A8%E8%B7%8C%E9%81%8B%E9%85%92%E9%87%91%E9%8A%80%E9%8C%B6%E9%8D%8B%E9%8F%A1%E9%90%98%E9%9B%80%E9%9B%B2%E9%9B%BB%E9%A4%85%E9%A4%90%E9%A4%A8%E9%A6%99%E9%AB%AE%E9%AD%9A%E9%AE%AE%E9%BA%B5%E9%BA%BB&display=swap"
       rel="stylesheet"
     />
     <title>Max Chu — Portfolio</title>
+    <link rel="stylesheet" href="/src/ride/ride.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <canvas id="c" aria-label="Motorcycle game set in a neon Hong Kong street"></canvas>
+    <div id="hud" hidden>
+      <div id="top">
+        <div>
+          <div id="score">0</div>
+          <div id="combo"></div>
+        </div>
+        <div id="map" aria-hidden="true"></div>
+        <div class="row">
+          <button id="bWork">Pause</button><button id="bSound" aria-pressed="true">Sound on</button>
+        </div>
+      </div>
+      <div id="pop" aria-live="polite"></div>
+      <div id="speed">
+        <span id="kmh">0</span><small>km/h</small>
+        <div id="boost"><i></i></div>
+      </div>
+    </div>
+    <a id="card" target="_blank" rel="noopener"
+      ><img alt="" />
+      <div>
+        <h2></h2>
+        <p></p>
+        <span>Open project</span>
+      </div></a
+    >
+    <div id="touch">
+      <button id="tL" style="left: 18px" aria-label="Steer left">Left</button
+      ><button id="tR" style="left: 108px" aria-label="Steer right">Right</button
+      ><button id="tB" style="right: 108px">Brake</button
+      ><button id="tN" class="go" style="right: 18px">Boost</button>
+    </div>
+    <section id="title">
+      <h1>Max Chu/</h1>
+      <p>
+        Full-stack developer in Toronto. Ride through neon Hong Kong and pass under six signs. Each
+        one is a project I built.
+      </p>
+      <div class="row">
+        <button class="go" id="bStart">Start the ride</button
+        ><a class="btn" href="/work/">See the work without playing</a>
+      </div>
+      <div id="keys">
+        Arrow keys or WASD to ride. Space for boost. Hit the ramps, and pass close to traffic for
+        points.
+      </div>
+    </section>
+    <dialog id="dlg" aria-labelledby="dT">
+      <div class="in">
+        <h2 id="dT">Paused</h2>
+        <dl id="stats" hidden></dl>
+        <div class="row">
+          <button class="go" id="bBack">Keep riding</button
+          ><a class="btn" href="/work/">See all my work</a>
+        </div>
+        <div id="say">
+          <h2>Say hello</h2>
+          <div class="row" id="contact"></div>
+        </div>
+      </div>
+    </dialog>
+    <div id="load">
+      <div>Lighting the signs</div>
+      <p><a href="/work/">Skip to the work</a></p>
+    </div>
+    <noscript
+      ><p><a href="/work/">See my work</a></p></noscript
+    >
+    <script type="module" src="/src/ride/game.js"></script>
   </body>
 </html>
